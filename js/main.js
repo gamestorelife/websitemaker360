@@ -1,7 +1,7 @@
 /**
- * websitemaker360.com - High-Ticket Broker Developer Agency Interactive Script
- * Handles Scarcity Countdown, Sticky Bars, AI Sprint Estimator, Project Filters,
- * Animated Impact Metrics, Comparison Matrix, Email Copy & WhatsApp Dispatch
+ * websitemaker360.com - Interactive Studio Script
+ * Handles Navbar Scroll State, Sticky Mobile Bar, Scope Planner,
+ * Case-Study Category Filters, Email Copy & WhatsApp/Email Dispatch
  */
 
 const AGENCY_EMAIL = 'info@websitemaker360.com';
@@ -9,16 +9,11 @@ const WHATSAPP_NUMBER = '447000000000';
 
 document.addEventListener('DOMContentLoaded', () => {
   initCurrentYear();
-  initCountdownTimer();
   initScrollBehaviors();
-  initLiveVisitorCounter();
-  initBrokerEstimator();
+  initScopePlanner();
   initProjectFilters();
-  initAnimatedCounters();
-  initComparisonMatrix();
   initCopyEmail();
   initContactDispatch();
-  initLiveCpaToast();
 });
 
 /* ===================================================================
@@ -32,42 +27,7 @@ function initCurrentYear() {
 }
 
 /* ===================================================================
-   2. Dynamic Scarcity Countdown Timer (CPA Trigger)
-   =================================================================== */
-function initCountdownTimer() {
-  const hoursEl = document.getElementById('cd-hours');
-  const minutesEl = document.getElementById('cd-mins');
-  const secondsEl = document.getElementById('cd-secs');
-  if (!hoursEl || !minutesEl || !secondsEl) return;
-
-  const STORAGE_KEY = 'wm360_sprint_deadline';
-  let stored = Number(localStorage.getItem(STORAGE_KEY));
-  let targetTime = stored > Date.now() ? stored : Date.now() + (4 * 3600 + 35 * 60 + 20) * 1000;
-  localStorage.setItem(STORAGE_KEY, String(targetTime));
-
-  function tick() {
-    let diff = Math.max(0, Math.floor((targetTime - Date.now()) / 1000));
-    if (diff <= 0) {
-      targetTime = Date.now() + (3 * 3600 + 45 * 60) * 1000;
-      localStorage.setItem(STORAGE_KEY, String(targetTime));
-      diff = Math.floor((targetTime - Date.now()) / 1000);
-    }
-
-    const hrs = Math.floor(diff / 3600);
-    const mins = Math.floor((diff % 3600) / 60);
-    const secs = diff % 60;
-
-    hoursEl.textContent = String(hrs).padStart(2, '0');
-    minutesEl.textContent = String(mins).padStart(2, '0');
-    secondsEl.textContent = String(secs).padStart(2, '0');
-  }
-
-  tick();
-  setInterval(tick, 1000);
-}
-
-/* ===================================================================
-   3. Navbar Scroll State & Mobile Sticky Bottom Action Bar
+   2. Navbar Scroll State & Mobile Sticky Bottom Action Bar
    =================================================================== */
 function initScrollBehaviors() {
   const navbar = document.querySelector('.navbar-agency');
@@ -85,43 +45,28 @@ function initScrollBehaviors() {
 }
 
 /* ===================================================================
-   4. Live Visitor Counter
+   3. Interactive Project Scope & Budget Planner
    =================================================================== */
-function initLiveVisitorCounter() {
-  const countEl = document.getElementById('liveVisitorCount');
-  if (!countEl) return;
-
-  let current = 18;
-  setInterval(() => {
-    const delta = Math.random() > 0.5 ? 1 : -1;
-    current = Math.min(29, Math.max(12, current + delta));
-    countEl.textContent = String(current);
-  }, 7500);
-}
-
-/* ===================================================================
-   5. Hero AI Sprint & ROI Estimator Console
-   =================================================================== */
-function initBrokerEstimator() {
+function initScopePlanner() {
   const tabBtns = document.querySelectorAll('#consoleTabs .console-tab-btn');
   const scopeOut = document.getElementById('estOutputScope');
   const timelineOut = document.getElementById('estOutputTimeline');
-  const savingsOut = document.getElementById('estOutputSavings');
+  const priceOut = document.getElementById('estOutputSavings');
   const form = document.getElementById('brokerEstimatorForm');
 
   if (!tabBtns.length || !form) return;
 
-  let selectedScope = 'Booking Engine';
+  let selectedScope = 'Conversion-Focused Booking Funnel';
 
   tabBtns.forEach((btn) => {
     btn.addEventListener('click', () => {
       tabBtns.forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
 
-      selectedScope = btn.dataset.scope || 'Booking Engine';
+      selectedScope = btn.dataset.scope || 'Conversion-Focused Booking Funnel';
       if (scopeOut) scopeOut.textContent = selectedScope;
-      if (timelineOut) timelineOut.textContent = btn.dataset.timeline || '3–5 Weeks';
-      if (savingsOut) savingsOut.textContent = btn.dataset.savings || '45% Less Cost';
+      if (timelineOut) timelineOut.textContent = btn.dataset.timeline || '1–2 Weeks';
+      if (priceOut) priceOut.textContent = btn.dataset.price || 'Starting at $1,500';
     });
   });
 
@@ -129,11 +74,11 @@ function initBrokerEstimator() {
     e.preventDefault();
     const stack = document.getElementById('estStack')?.value || '';
     const aiLevel = document.getElementById('estAiLevel')?.value || '';
-    const priority = document.getElementById('estPriority')?.value || '';
+    const engagement = document.getElementById('estPriority')?.value || '';
 
     const briefInput = document.getElementById('projectBrief');
     if (briefInput) {
-      briefInput.value = `Sprint Blueprint: ${selectedScope} | Stack: ${stack} | AI: ${aiLevel} | Speed: ${priority}. Please send timeline & cost estimate.`;
+      briefInput.value = `Scope: ${selectedScope} | Stack: ${stack} | AI: ${aiLevel} | Engagement: ${engagement}. Please share a milestone breakdown and timeline.`;
     }
 
     const dispatchSection = document.getElementById('project-dispatch');
@@ -147,7 +92,7 @@ function initBrokerEstimator() {
 }
 
 /* ===================================================================
-   6. Live Projects Filter Pills
+   4. Live Projects Filter Pills
    =================================================================== */
 function initProjectFilters() {
   const filterBtns = document.querySelectorAll('#projectFilters .filter-pill-btn');
@@ -170,125 +115,7 @@ function initProjectFilters() {
 }
 
 /* ===================================================================
-   7. Scroll-Triggered Animated Impact Counters
-   =================================================================== */
-function initAnimatedCounters() {
-  const counters = document.querySelectorAll('.counter-val');
-  if (!counters.length) return;
-
-  const animateCounter = (el) => {
-    const target = parseFloat(el.dataset.target || '0');
-    const decimals = parseInt(el.dataset.decimals || '0', 10);
-    const duration = 1200;
-    const start = performance.now();
-
-    function frame(now) {
-      const progress = Math.min((now - start) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3);
-      const value = target * eased;
-      el.textContent = decimals > 0 ? value.toFixed(decimals) : String(Math.round(value));
-      if (progress < 1) {
-        requestAnimationFrame(frame);
-      } else {
-        el.textContent = decimals > 0 ? target.toFixed(decimals) : String(target);
-      }
-    }
-
-    requestAnimationFrame(frame);
-  };
-
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          animateCounter(entry.target);
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.35 });
-
-    counters.forEach((counter) => observer.observe(counter));
-  } else {
-    counters.forEach(animateCounter);
-  }
-}
-
-/* ===================================================================
-   8. Comparison Matrix Tab Switcher
-   =================================================================== */
-function initComparisonMatrix() {
-  const tabs = document.querySelectorAll('#matrixTabs .console-tab-btn');
-  if (!tabs.length) return;
-
-  const matrixData = {
-    booking: {
-      legacyTime: '14 – 24 Weeks (Slow handoffs)',
-      agencyTime: '2 – 5 Weeks (Less Time · Agile Sprints)',
-      legacyCost: '$45,000 – $120,000+ Overhead',
-      agencyCost: 'Up to 45% Less Cost (Lean Senior + AI)',
-      legacyAi: 'Billed as expensive late add-on',
-      agencyAi: 'Native LLM Concierge, Smart Search & Workflows',
-      legacyCpa: 'Generic template, low mobile ROI',
-      agencyCpa: 'Ultra-Aggressive CPA + High-Ticket Broker UX',
-      legacyRel: 'State bugs & fragmented CSS',
-      agencyRel: '-30% Bugs · +20% Productivity · 99.9% Uptime'
-    },
-    ai: {
-      legacyTime: '12 – 20 Weeks R&D Delays',
-      agencyTime: '2 – 4 Weeks Production AI Rollout',
-      legacyCost: '$55,000+ Custom AI Retainers',
-      agencyCost: 'Up to 50% Less Cost via Reusable AI Modules',
-      legacyAi: 'Basic wrapper without workflow depth',
-      agencyAi: 'Python + Node.js RAG Agents & Smart Pricing',
-      legacyCpa: 'Disconnected chat widget',
-      agencyCpa: 'Revenue-Driving AI Lead Qualification',
-      legacyRel: 'Unpredictable state & latency',
-      agencyRel: 'TypeScript + Redux Strict Reliability (99.9%)'
-    },
-    enterprise: {
-      legacyTime: '6 – 9 Months Multi-Vendor Bloat',
-      agencyTime: '4 – 7 Weeks Modular Enterprise Launch',
-      legacyCost: '$80,000 – $200,000 Agency Markup',
-      agencyCost: '40%+ Lower Burn with Senior Squads',
-      legacyAi: 'Manual workflows & legacy bottlenecks',
-      agencyAi: 'End-to-End Automated Ops & AI Analytics',
-      legacyCpa: 'Slow pages hurting paid acquisition',
-      agencyCpa: 'Bootstrap 5 + Next.js Sub-Second Conversion',
-      legacyRel: 'Frequent downtime under peak traffic',
-      agencyRel: '55+ Proven Launches · 15+ Sites Managed'
-    }
-  };
-
-  const els = {
-    legacyTime: document.getElementById('cmpLegacyTime'),
-    agencyTime: document.getElementById('cmpAgencyTime'),
-    legacyCost: document.getElementById('cmpLegacyCost'),
-    agencyCost: document.getElementById('cmpAgencyCost'),
-    legacyAi: document.getElementById('cmpLegacyAi'),
-    agencyAi: document.getElementById('cmpAgencyAi'),
-    legacyCpa: document.getElementById('cmpLegacyCpa'),
-    agencyCpa: document.getElementById('cmpAgencyCpa'),
-    legacyRel: document.getElementById('cmpLegacyRel'),
-    agencyRel: document.getElementById('cmpAgencyRel')
-  };
-
-  tabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
-      tabs.forEach((t) => t.classList.remove('active'));
-      tab.classList.add('active');
-
-      const data = matrixData[tab.dataset.matrix || 'booking'];
-      if (!data) return;
-
-      Object.keys(els).forEach((key) => {
-        if (els[key]) els[key].textContent = data[key];
-      });
-    });
-  });
-}
-
-/* ===================================================================
-   9. One-Click Copy Agency Email (info@websitemaker360.com)
+   5. One-Click Copy Studio Email (info@websitemaker360.com)
    =================================================================== */
 function initCopyEmail() {
   const copyBtn = document.getElementById('copyEmailBtn');
@@ -309,7 +136,7 @@ function initCopyEmail() {
 }
 
 /* ===================================================================
-   10. Contact Form -> Email & WhatsApp Dispatch
+   6. Contact Form -> Email & WhatsApp Dispatch
    =================================================================== */
 function initContactDispatch() {
   const form = document.getElementById('agencyContactForm');
@@ -332,7 +159,7 @@ function initContactDispatch() {
 
     const subject = encodeURIComponent(`[websitemaker360.com Inquiry] ${type} — ${name}`);
     const body = encodeURIComponent(
-      `Name/Company: ${name}\nReply Email: ${email}\nProject Type: ${type}\nPreferred Stack: ${stack}\n\nProject Brief:\n${brief}\n`
+      `Name/Company: ${name}\nReply Email: ${email}\nProject Scope: ${type}\nPreferred Stack: ${stack}\n\nProject Brief:\n${brief}\n`
     );
 
     if (feedback) {
@@ -347,65 +174,9 @@ function initContactDispatch() {
     waBtn.addEventListener('click', () => {
       const { name, email, type, stack, brief } = collectFormPayload();
       const msg = encodeURIComponent(
-        `Hello websitemaker360.com! My name is ${name}${email ? ` (${email})` : ''}.\nProject: ${type}\nStack: ${stack}\nDetails: ${brief || 'Looking to build a modern high-converting web app in less time & cost.'}`
+        `Hello websitemaker360.com! My name is ${name}${email ? ` (${email})` : ''}.\nScope: ${type}\nStack: ${stack}\nDetails: ${brief || 'Looking to discuss a new web app or booking funnel project.'}`
       );
       window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank', 'noopener,noreferrer');
     });
   }
-}
-
-/* ===================================================================
-   11. Adaptive Live CPA Social Proof Toast
-   =================================================================== */
-function initLiveCpaToast() {
-  const toastEl = document.getElementById('cpaLiveToast');
-  if (!toastEl) return;
-
-  const titleEl = document.getElementById('toastGuest');
-  const actionEl = document.getElementById('toastAction');
-  const timeEl = document.getElementById('toastTime');
-
-  const events = [
-    {
-      title: 'Enterprise Booking Engine',
-      action: 'Deployed dubaibooker.com — High-Ticket CPA Funnel',
-      time: 'Live Production • 99.9% Uptime'
-    },
-    {
-      title: 'Yacht Charter Platform',
-      action: 'Launched elemaryachts.com — Fleet & Instant Quotes',
-      time: 'Live Production • Mobile-First Speed'
-    },
-    {
-      title: 'Institutional Capital Portal',
-      action: 'Shipped dynamiscapitalgroup.com in Less Time & Cost',
-      time: 'Verified Build • -30% State Bugs'
-    },
-    {
-      title: 'Executive Transfer Engine',
-      action: 'Scaling eliteclasstransfers.com with AI Routing',
-      time: 'Live Production • +20% Productivity'
-    }
-  ];
-
-  let idx = 0;
-
-  function showNextToast() {
-    const item = events[idx % events.length];
-    if (titleEl) titleEl.textContent = item.title;
-    if (actionEl) actionEl.textContent = item.action;
-    if (timeEl) timeEl.textContent = item.time;
-
-    toastEl.classList.add('show');
-    setTimeout(() => {
-      toastEl.classList.remove('show');
-    }, 5200);
-
-    idx += 1;
-  }
-
-  setTimeout(() => {
-    showNextToast();
-    setInterval(showNextToast, 14000);
-  }, 3500);
 }

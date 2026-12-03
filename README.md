@@ -1,26 +1,16 @@
-# websitemaker360.com — High-Ticket Broker Developer Agency Portal
+# websitemaker360.com — Web Engineering & AI Studio
 
-A high-converting, mobile-responsive agency web app built for **websitemaker360.com** using **Bootstrap 5**, **Tailwind CSS** (Preflight disabled), and **Custom Obsidian & Gold Glassmorphic CSS** in an ultra-aggressive CPA high-ticket broker style.
+A conversion-focused, mobile-responsive agency website built for **websitemaker360.com** with **Bootstrap 5**, **Tailwind CSS** (`preflight: false`), and custom obsidian & gold styling.
 
-## Core Highlights
-- **Value Proposition**: Build professional web apps in **less time** and **less cost** with the latest technology and native **AI integration**.
-- **Agency Track Record**: 55+ High-Stakes Projects · 15+ Sites Managed · +20% Reusable Components Productivity · -30% State-Related Bugs · 99.9% High-Availability Uptime.
-- **Live Projects Showcase (10 Live URLs)** with interactive category filters (`Booking Engines`, `Luxury & Yachts`, `FinTech & Capital`, `Commerce & Apps`):
-  - `https://dubaibooker.com/`
-  - `http://mykonosbooker.com/`
-  - `http://111luxury.com/`
-  - `https://www.elemaryachts.com/`
-  - `https://eliteclasstransfers.com/`
-  - `https://dynamiscapitalgroup.com/`
-  - `https://flintbodycare2.vercel.app`
-  - `https://www.londonbooker.com/`
-  - `https://gamestorelife.github.io/Rudiq/`
-  - `https://gamestorelife.github.io/AlVexo-6/`
-- **Direct Contact Channels**:
-  - Clickable & 1-click copyable email: `info@websitemaker360.com`
-  - Static always-on **WhatsApp floating button on the right**
-  - Interactive AI Sprint & ROI Estimator + Project Dispatch Form (Email & WhatsApp)
-  - Full Footer with logo, social icons, navigation links, featured live builds, and direct contact.
+## What Was Refined for Enterprise Credibility
+- **No Fake Urgency**: Removed artificial countdown timers, simulated live-visitor counters, and popup notification toasts.
+- **Grounded, Verifiable Proof**: Removed unsupported blanket claims (`55+ enterprise sites`, `45% less cost`, etc.) and anchored the portfolio around **10 real live websites** with short scope & outcome case studies.
+- **Clear Language (No Spammy Jargon)**: Replaced "Ultra-Aggressive CPA" with plain buyer language like **conversion-focused booking funnels** and **custom web apps**.
+- **About & International Coverage**: Added a dedicated studio & lead engineer section explaining who clients work with directly and what international coverage means (timezone overlap across UK/EU/UAE/US and multi-market booking workflows).
+- **Tangible Next Steps**: Added a **4-step delivery process**, transparent **starting-at pricing tiers** (`$1,500`, `$4,500`, `$8,500+`), permission-ready **client testimonial slots**, direct email (`info@websitemaker360.com`), and a static right-side **WhatsApp** button.
 
-## Customization
-- Update the WhatsApp phone number (`447000000000`) in `index.html` (`https://wa.me/447000000000`) and `js/main.js` (`WHATSAPP_NUMBER`) to your exact business WhatsApp number.
+## Pre-Launch Checklist (Replace Placeholders)
+1. **About Section (`index.html`)**: Replace `[Your Full Name]`, `[Your City, Country]`, `[X+ Years]`, and add your real headshot image in place of the `.founder-avatar-frame` box.
+2. **Testimonials (`index.html`)**: Confirm written permission from each client before inserting their name, role, and quote into the 3 testimonial cards.
+3. **WhatsApp Number (`index.html` & `js/main.js`)**: Replace `447000000000` with your real business WhatsApp number.
+4. **Pricing**: Confirm or adjust the starting-at figures (`$1,500`, `$4,500`, `$8,500+`) to match your real rates.

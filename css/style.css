@@ -1,7 +1,7 @@
 /* ===================================================================
-   WEBSITEMAKER360.COM - HIGH-TICKET BROKER DEVELOPER AGENCY CSS
-   Bootstrap 5 + Tailwind CSS + Custom Luxury Obsidian & Gold Glass CSS
-   Ultra-Aggressive CPA Conversion Architecture & Mobile-First Speed
+   WEBSITEMAKER360.COM - HIGH-TICKET WEB ENGINEERING AGENCY CSS
+   Bootstrap 5 + Tailwind CSS + Custom Obsidian & Gold Glass CSS
+   Clean, Credible, Conversion-Focused & Mobile-Responsive
    =================================================================== */
 
 :root {
@@ -11,15 +11,12 @@
   --gold-dark: #997819;
   --gold-gradient: linear-gradient(135deg, #F5D77F 0%, #D4AF37 50%, #AA7C11 100%);
   --gold-gradient-hover: linear-gradient(135deg, #FFE89E 0%, #E5BE42 50%, #C9951E 100%);
-  --gold-gradient-subtle: linear-gradient(135deg, rgba(212, 175, 55, 0.16) 0%, rgba(212, 175, 55, 0.03) 100%);
 
   --emerald-accent: #10B981;
-  --emerald-glow: rgba(16, 185, 129, 0.28);
 
   --bg-deep: #05080d;
   --bg-surface: #0a0f18;
   --bg-surface-elevated: #101726;
-  --bg-glass: rgba(10, 15, 24, 0.88);
   --bg-glass-card: rgba(16, 23, 38, 0.78);
 
   --border-gold: rgba(212, 175, 55, 0.32);
@@ -30,9 +27,9 @@
   --text-muted: #94A3B8;
   --text-gold: #F3D279;
 
-  --shadow-gold: 0 10px 28px -5px rgba(212, 175, 55, 0.38);
-  --shadow-gold-lg: 0 18px 45px -8px rgba(212, 175, 55, 0.55);
-  --shadow-dark: 0 20px 45px rgba(0, 0, 0, 0.75);
+  --shadow-gold: 0 10px 28px -5px rgba(212, 175, 55, 0.35);
+  --shadow-gold-lg: 0 18px 45px -8px rgba(212, 175, 55, 0.5);
+  --shadow-dark: 0 20px 45px rgba(0, 0, 0, 0.72);
 
   --font-heading: 'Outfit', 'Plus Jakarta Sans', sans-serif;
   --font-serif: 'Playfair Display', serif;
@@ -40,11 +37,9 @@
 
   --radius-pill: 9999px;
   --radius-card: 20px;
-  --radius-mobile: 16px;
   --transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-/* Base & Reset */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -73,11 +68,6 @@ body {
   color: #05080d;
 }
 
-/* Typography Helpers */
-.font-serif {
-  font-family: var(--font-serif);
-}
-
 .font-heading {
   font-family: var(--font-heading);
 }
@@ -93,7 +83,7 @@ body {
   display: inline-block;
 }
 
-/* Premium Rounded Gold Gradient Buttons */
+/* Buttons */
 .btn-gold-gradient {
   background: var(--gold-gradient);
   color: #080c14 !important;
@@ -119,31 +109,11 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
-.btn-gold-gradient::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: -100%;
-  width: 100%;
-  height: 100%;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.45), transparent);
-  transition: 0.6s ease;
-}
-
 .btn-gold-gradient:hover {
   background: var(--gold-gradient-hover);
   transform: translateY(-2px);
   box-shadow: var(--shadow-gold-lg);
   color: #000000 !important;
-}
-
-.btn-gold-gradient:hover::before {
-  left: 100%;
-}
-
-.btn-gold-gradient:active {
-  transform: translateY(1px);
-  box-shadow: var(--shadow-gold);
 }
 
 .btn-gold-outline {
@@ -188,42 +158,24 @@ body {
 }
 
 /* ===================================================================
-   TOP URGENCY CPA TICKER BAR
+   TOP STUDIO INFO BAR (Credible, No Fake Scarcity)
    =================================================================== */
-.urgency-ticker {
-  background: linear-gradient(90deg, #0b101b 0%, #171b26 50%, #0b101b 100%);
-  border-bottom: 1px solid rgba(212, 175, 55, 0.25);
+.top-studio-bar {
+  background: linear-gradient(90deg, #090e18 0%, #121826 50%, #090e18 100%);
+  border-bottom: 1px solid rgba(212, 175, 55, 0.22);
   font-size: 0.78rem;
   font-weight: 500;
-  color: #e2e8f0;
+  color: #cbd5e1;
   padding: 0.45rem 0;
   position: relative;
   z-index: 1030;
-}
-
-.ticker-pulse-dot {
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  background: var(--emerald-accent);
-  border-radius: 50%;
-  margin-right: 8px;
-  box-shadow: 0 0 10px var(--emerald-accent);
-  animation: pulseLive 1.5s infinite;
-  flex-shrink: 0;
-}
-
-@keyframes pulseLive {
-  0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7); }
-  70% { transform: scale(1.1); box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
-  100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
 }
 
 /* ===================================================================
    HEADER & NAVBAR
    =================================================================== */
 .navbar-agency {
-  background: rgba(5, 8, 13, 0.85);
+  background: rgba(5, 8, 13, 0.86);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
@@ -275,7 +227,7 @@ body {
 .brand-text-sub {
   font-size: 0.65rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
   color: var(--gold-glow);
   display: block;
@@ -286,7 +238,7 @@ body {
   font-family: var(--font-heading);
   font-weight: 600;
   font-size: 0.88rem;
-  padding: 0.5rem 0.95rem !important;
+  padding: 0.5rem 0.85rem !important;
   transition: var(--transition);
 }
 
@@ -327,7 +279,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.9rem 1rem;
+  padding: 0.85rem 1rem;
   border-radius: 12px;
   background: rgba(255, 255, 255, 0.03);
   border: 1px solid rgba(255, 255, 255, 0.06);
@@ -346,14 +298,14 @@ body {
 }
 
 /* ===================================================================
-   HERO SECTION (HIGH-TICKET BROKER + AI SPEED/COST VALUE PROP)
+   HERO SECTION
    =================================================================== */
 .hero-section {
   position: relative;
   padding: 4.5rem 0 4rem;
   background:
     radial-gradient(circle at 18% 15%, rgba(212, 175, 55, 0.14) 0%, transparent 45%),
-    radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.09) 0%, transparent 42%),
+    radial-gradient(circle at 82% 25%, rgba(16, 185, 129, 0.08) 0%, transparent 42%),
     linear-gradient(180deg, #05080d 0%, #090e18 100%);
   overflow: hidden;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
@@ -370,20 +322,6 @@ body {
   pointer-events: none;
 }
 
-.live-visitor-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  background: rgba(16, 185, 129, 0.1);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #6ee7b7;
-  font-size: 0.78rem;
-  font-weight: 700;
-  padding: 0.38rem 1rem;
-  border-radius: var(--radius-pill);
-  margin-bottom: 0.85rem;
-}
-
 .vip-pill-badge {
   display: inline-flex;
   align-items: center;
@@ -394,7 +332,7 @@ body {
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.11em;
   text-transform: uppercase;
   padding: 0.45rem 1.15rem;
   border-radius: var(--radius-pill);
@@ -404,8 +342,8 @@ body {
 .hero-title {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(2.15rem, 4.4vw, 3.85rem);
-  line-height: 1.1;
+  font-size: clamp(2.15rem, 4.3vw, 3.75rem);
+  line-height: 1.12;
   letter-spacing: -0.025em;
   color: #ffffff;
   margin-bottom: 1.15rem;
@@ -414,12 +352,11 @@ body {
 .hero-subtext {
   font-size: clamp(0.98rem, 1.3vw, 1.12rem);
   color: #cbd5e1;
-  max-width: 720px;
+  max-width: 700px;
   line-height: 1.7;
-  margin-bottom: 1.75rem;
+  margin-bottom: 1.65rem;
 }
 
-/* Core Stack Chips in Hero */
 .hero-stack-row {
   display: flex;
   flex-wrap: wrap;
@@ -449,7 +386,7 @@ body {
   transform: translateY(-2px);
 }
 
-/* Interactive Broker Console Card (Hero Right / Bottom) */
+/* Interactive Project Scope Estimator */
 .hero-broker-console {
   background: linear-gradient(160deg, rgba(16, 23, 38, 0.94) 0%, rgba(7, 11, 18, 0.97) 100%);
   border: 1px solid var(--border-gold);
@@ -463,7 +400,7 @@ body {
   display: flex;
   flex-wrap: wrap;
   gap: 0.45rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.15rem;
 }
 
 .console-tab-btn {
@@ -503,8 +440,7 @@ body {
   margin-bottom: 0.25rem;
 }
 
-.console-select,
-.console-input {
+.console-select {
   width: 100%;
   background: transparent;
   border: none;
@@ -521,13 +457,13 @@ body {
 }
 
 .estimate-output-box {
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(16, 185, 129, 0.08));
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.12), rgba(16, 185, 129, 0.07));
   border: 1px solid rgba(212, 175, 55, 0.35);
   border-radius: 16px;
   padding: 1rem 1.1rem;
 }
 
-/* Hero Mini Stats Bar */
+/* Credible Grounded Hero Highlights */
 .hero-kpi-strip {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -551,64 +487,15 @@ body {
 .hero-kpi-num {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: 1.55rem;
-  line-height: 1.1;
+  font-size: 1.35rem;
+  line-height: 1.15;
 }
 
 .hero-kpi-lbl {
   font-size: 0.74rem;
   color: var(--text-muted);
   font-weight: 600;
-  margin-top: 0.2rem;
-}
-
-/* ===================================================================
-   CPA SCARCITY & AI ADVANTAGE BANNER
-   =================================================================== */
-.cpa-scarcity-section {
-  padding: 2.5rem 0 0;
-}
-
-.cpa-scarcity-banner {
-  background: linear-gradient(135deg, rgba(22, 29, 46, 0.96) 0%, rgba(10, 14, 23, 0.98) 100%);
-  border: 1px solid var(--border-gold);
-  border-radius: 22px;
-  padding: 1.85rem 2.1rem;
-  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.55);
-  position: relative;
-  overflow: hidden;
-}
-
-.countdown-box-grid {
-  display: flex;
-  gap: 0.6rem;
-  justify-content: center;
-}
-
-.countdown-unit {
-  background: rgba(5, 8, 13, 0.9);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  border-radius: 12px;
-  padding: 0.6rem 0.85rem;
-  min-width: 64px;
-  text-align: center;
-}
-
-.countdown-num {
-  font-family: var(--font-heading);
-  font-weight: 900;
-  font-size: 1.45rem;
-  color: var(--gold-glow);
-  line-height: 1;
-}
-
-.countdown-lbl {
-  font-size: 0.62rem;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: #94a3b8;
-  margin-top: 0.25rem;
-  display: block;
+  margin-top: 0.22rem;
 }
 
 /* ===================================================================
@@ -618,6 +505,12 @@ body {
   padding: 4.5rem 0;
 }
 
+.section-surface {
+  background: var(--bg-surface);
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 .section-eyebrow {
   display: inline-flex;
   align-items: center;
@@ -625,7 +518,7 @@ body {
   font-family: var(--font-heading);
   font-size: 0.76rem;
   font-weight: 800;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.15em;
   text-transform: uppercase;
   color: var(--gold-glow);
   background: rgba(212, 175, 55, 0.1);
@@ -638,7 +531,7 @@ body {
 .section-heading {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(1.75rem, 3.2vw, 2.7rem);
+  font-size: clamp(1.75rem, 3.2vw, 2.65rem);
   line-height: 1.15;
   letter-spacing: -0.02em;
   color: #ffffff;
@@ -647,17 +540,16 @@ body {
 
 .section-sub {
   color: var(--text-muted);
-  max-width: 680px;
+  max-width: 700px;
   font-size: 1rem;
   margin-bottom: 0;
 }
 
 /* ===================================================================
-   LIVE PROJECTS PORTFOLIO GRID (10 LIVE SITES)
+   LIVE PROJECTS & CASE STUDIES GRID
    =================================================================== */
 .projects-section {
   background: linear-gradient(180deg, #05080d 0%, #090f19 50%, #05080d 100%);
-  position: relative;
 }
 
 .category-filter-bar {
@@ -705,7 +597,6 @@ body {
   display: flex;
   flex-direction: column;
   transition: var(--transition);
-  position: relative;
 }
 
 .project-card:hover {
@@ -715,10 +606,9 @@ body {
 }
 
 .project-card-banner {
-  position: relative;
   padding: 1.25rem 1.35rem 1rem;
   background:
-    radial-gradient(circle at top right, rgba(212, 175, 55, 0.22), transparent 65%),
+    radial-gradient(circle at top right, rgba(212, 175, 55, 0.2), transparent 65%),
     linear-gradient(145deg, #11192b 0%, #070b12 100%);
   border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
@@ -727,7 +617,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.85rem;
 }
 
 .dots-group {
@@ -739,7 +629,6 @@ body {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.2);
 }
 
 .dots-group span:first-child { background: #ef4444; }
@@ -787,18 +676,28 @@ body {
   flex-grow: 1;
 }
 
-.project-desc {
-  font-size: 0.88rem;
+.case-study-block {
+  font-size: 0.84rem;
   color: #cbd5e1;
   line-height: 1.55;
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
+}
+
+.case-study-label {
+  color: var(--gold-glow);
+  font-weight: 700;
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  display: block;
+  margin-bottom: 0.15rem;
 }
 
 .chip-row {
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.1rem;
 }
 
 .glass-chip {
@@ -832,66 +731,148 @@ body {
 }
 
 /* ===================================================================
-   IMPACT METRICS & ROI COMPARISON MATRIX
+   ABOUT & LEADERSHIP SECTION
    =================================================================== */
-.stats-counter-section {
-  background: var(--bg-surface);
-  border-top: 1px solid rgba(255, 255, 255, 0.06);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+.about-studio-card {
+  background: linear-gradient(155deg, rgba(16, 23, 38, 0.92) 0%, rgba(7, 11, 18, 0.96) 100%);
+  border: 1px solid var(--border-gold);
+  border-radius: 24px;
+  padding: 2.25rem;
+  box-shadow: var(--shadow-dark);
 }
 
-.metric-card-lux {
-  background: linear-gradient(160deg, rgba(16, 23, 38, 0.88) 0%, rgba(8, 12, 20, 0.95) 100%);
-  border: 1px solid rgba(212, 175, 55, 0.24);
-  border-radius: 20px;
-  padding: 1.75rem 1.35rem;
+.founder-avatar-frame {
+  width: 140px;
+  height: 140px;
+  border-radius: 22px;
+  background: linear-gradient(145deg, rgba(212, 175, 55, 0.22), rgba(10, 15, 24, 0.95));
+  border: 2px dashed rgba(212, 175, 55, 0.55);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
   text-align: center;
+  padding: 0.75rem;
+  color: var(--gold-glow);
+  flex-shrink: 0;
+}
+
+.international-badge-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.85rem;
+  margin-top: 1.5rem;
+}
+
+.intl-pill-card {
+  background: rgba(5, 8, 13, 0.8);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 14px;
+  padding: 0.9rem;
+}
+
+/* ===================================================================
+   PROCESS SECTION (Discovery -> Sprint -> Launch -> Support)
+   =================================================================== */
+.process-step-card {
+  background: var(--bg-glass-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 1.65rem 1.4rem;
   height: 100%;
+  transition: var(--transition);
+  position: relative;
+}
+
+.process-step-card:hover {
+  border-color: var(--border-gold);
+  transform: translateY(-4px);
+}
+
+.process-step-num {
+  font-family: var(--font-heading);
+  font-weight: 900;
+  font-size: 0.8rem;
+  letter-spacing: 0.1em;
+  color: #05080d;
+  background: var(--gold-gradient);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius-pill);
+  margin-bottom: 1rem;
+}
+
+/* ===================================================================
+   PRICING PACKAGES ("Starting At" Transparency)
+   =================================================================== */
+.pricing-card {
+  background: var(--bg-glass-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 22px;
+  padding: 2rem 1.65rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
   transition: var(--transition);
 }
 
-.metric-card-lux:hover {
-  border-color: var(--border-gold-glow);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-gold);
+.pricing-card.featured-tier {
+  background: linear-gradient(160deg, rgba(20, 28, 46, 0.96) 0%, rgba(8, 12, 20, 0.98) 100%);
+  border: 1px solid var(--border-gold-glow);
+  box-shadow: 0 22px 45px rgba(0, 0, 0, 0.65), 0 0 30px rgba(212, 175, 55, 0.14);
 }
 
-.metric-icon-box {
-  width: 50px;
-  height: 50px;
-  margin: 0 auto 1rem;
-  border-radius: 14px;
-  background: rgba(212, 175, 55, 0.12);
-  border: 1px solid rgba(212, 175, 55, 0.35);
-  color: var(--gold-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.25rem;
+.pricing-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--border-gold);
 }
 
-.metric-big-val {
+.pricing-amount {
   font-family: var(--font-heading);
   font-weight: 900;
-  font-size: clamp(2rem, 3.4vw, 2.75rem);
+  font-size: 2.25rem;
   line-height: 1.1;
-  margin-bottom: 0.4rem;
 }
 
-.metric-title {
-  font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 0.95rem;
-  color: #ffffff;
-  margin-bottom: 0.25rem;
+.pricing-list {
+  list-style: none;
+  padding: 0;
+  margin: 1.25rem 0 1.5rem;
 }
 
-.metric-sub {
-  font-size: 0.78rem;
-  color: var(--text-muted);
+.pricing-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  font-size: 0.88rem;
+  color: #cbd5e1;
+  margin-bottom: 0.68rem;
 }
 
-/* Comparison Matrix Box */
+/* ===================================================================
+   CLIENT TESTIMONIALS
+   =================================================================== */
+.testimonial-card {
+  background: var(--bg-glass-card);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  border-radius: 20px;
+  padding: 1.75rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.testimonial-quote-icon {
+  color: var(--gold-glow);
+  font-size: 1.35rem;
+  margin-bottom: 0.85rem;
+}
+
+/* ===================================================================
+   COMPARISON MATRIX & TECH ARSENAL
+   =================================================================== */
 .comparison-box {
   background: linear-gradient(155deg, rgba(16, 23, 38, 0.9) 0%, rgba(6, 10, 17, 0.96) 100%);
   border: 1px solid var(--border-gold);
@@ -924,9 +905,6 @@ body {
   border-radius: 12px;
 }
 
-/* ===================================================================
-   TECH ARSENAL & AI INTEGRATION SECTION
-   =================================================================== */
 .tech-arsenal-card {
   background: var(--bg-glass-card);
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -939,6 +917,20 @@ body {
 .tech-arsenal-card:hover {
   border-color: var(--border-gold);
   transform: translateY(-4px);
+}
+
+.metric-icon-box {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background: rgba(212, 175, 55, 0.12);
+  border: 1px solid rgba(212, 175, 55, 0.35);
+  color: var(--gold-glow);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
 }
 
 .tech-badge-pill {
@@ -1196,28 +1188,13 @@ body {
   align-items: center;
   justify-content: center;
   font-size: 1.9rem;
-  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.48);
-  position: relative;
+  box-shadow: 0 10px 28px rgba(37, 211, 102, 0.45);
   transition: var(--transition);
 }
 
-.whatsapp-trigger-btn::after {
-  content: '';
-  position: absolute;
-  inset: -4px;
-  border-radius: 50%;
-  border: 2px solid rgba(37, 211, 102, 0.65);
-  animation: waRadar 2s infinite;
-}
-
 .whatsapp-floating-static:hover .whatsapp-trigger-btn {
-  transform: scale(1.08);
-  box-shadow: 0 14px 36px rgba(37, 211, 102, 0.65);
-}
-
-@keyframes waRadar {
-  0% { transform: scale(1); opacity: 0.9; }
-  100% { transform: scale(1.42); opacity: 0; }
+  transform: scale(1.07);
+  box-shadow: 0 14px 36px rgba(37, 211, 102, 0.62);
 }
 
 /* ===================================================================
@@ -1283,76 +1260,15 @@ body {
 }
 
 /* ===================================================================
-   CPA LIVE SOCIAL PROOF TOAST
-   =================================================================== */
-.cpa-live-toast {
-  position: fixed;
-  bottom: 24px;
-  left: 24px;
-  z-index: 1045;
-  background: rgba(10, 15, 24, 0.95);
-  backdrop-filter: blur(16px);
-  border: 1px solid var(--border-gold);
-  border-radius: 16px;
-  padding: 0.85rem 1rem;
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-  max-width: 345px;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.68);
-  transform: translateY(150%);
-  opacity: 0;
-  pointer-events: none;
-  transition: all 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-}
-
-.cpa-live-toast.show {
-  transform: translateY(0);
-  opacity: 1;
-  pointer-events: auto;
-}
-
-.toast-icon-badge {
-  width: 42px;
-  height: 42px;
-  border-radius: 12px;
-  background: rgba(212, 175, 55, 0.14);
-  border: 1px solid var(--border-gold);
-  color: var(--gold-glow);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.1rem;
-  flex-shrink: 0;
-}
-
-.toast-guest {
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 0.8rem;
-  color: #ffffff;
-  margin: 0 0 0.12rem;
-}
-
-.toast-action {
-  font-size: 0.74rem;
-  color: #cbd5e1;
-  margin: 0 0 0.15rem;
-  line-height: 1.3;
-}
-
-.toast-time {
-  font-size: 0.66rem;
-  color: var(--gold-glow);
-  font-weight: 700;
-}
-
-/* ===================================================================
    RESPONSIVE MEDIA QUERIES
    =================================================================== */
 @media (max-width: 991px) {
   .hero-kpi-strip {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .international-badge-grid {
+    grid-template-columns: 1fr;
   }
 
   .mobile-sticky-bottom-bar {
@@ -1375,7 +1291,8 @@ body {
   }
 
   .comparison-box,
-  .contact-card-box {
+  .contact-card-box,
+  .about-studio-card {
     padding: 1.5rem 1.2rem;
     border-radius: 20px;
   }
@@ -1392,7 +1309,7 @@ body {
 }
 
 @media (max-width: 576px) {
-  .urgency-ticker {
+  .top-studio-bar {
     font-size: 0.72rem;
   }
 
@@ -1409,18 +1326,5 @@ body {
     width: 54px;
     height: 54px;
     font-size: 1.7rem;
-  }
-
-  .cpa-live-toast {
-    top: 64px;
-    bottom: auto;
-    left: 50%;
-    width: 92%;
-    max-width: 330px;
-    transform: translate(-50%, -140%);
-  }
-
-  .cpa-live-toast.show {
-    transform: translate(-50%, 0);
   }
 }
